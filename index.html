@@ -177,6 +177,8 @@ body.told #leave{animation:lv 1.6s ease-in-out infinite}
 .intro-cards i{height:clamp(64px,13vw,104px);border-radius:16px;border:1px solid rgba(243,241,234,.14);overflow:hidden;background:#0E1424}
 .intro-cards i::before{content:'';display:block;height:100%;background:radial-gradient(120% 90% at 85% 0%,rgba(243,241,234,.2),transparent 60%),var(--g);opacity:clamp(0,calc(var(--p) * 4 - var(--n)),1);transition:opacity .35s}
 .intro-box span{display:block;margin-top:22px;font:300 14px/1.4 var(--font);color:#9C9992}
+@media (min-width:701px){#branches{width:max-content;flex-wrap:nowrap}}
+@media (min-width:701px) and (max-width:940px){#mini{display:none}}
 </style>
 <title>Léonce-Vianney Hamache · Book</title>
 <meta name="description" content="Book de Léonce-Vianney Hamache, Bachelor Chef de projet IA / Automatisation, en recherche d’alternance de 24 mois : automatisation IA, vidéo générative et character design.">
