@@ -612,7 +612,7 @@ IA : les Edge Functions appellent l'API OpenAI avec la cl\xE9 stock\xE9e dans le
 <a href="#hobbies" onClick="{{open.hobbies}}" style="text-decoration: none">Hobbies</a>
 <a href="#contact" onClick="{{open.contact}}" style="text-decoration: none">Contact</a>
 </nav>
-<div aria-hidden="true"></div>
+<a class="g3d" href="index.html" style="justify-self: end; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(243,241,234,.22); text-decoration: none; font-size: 12px; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; color: #F3F1EA; background: linear-gradient(135deg, rgba(91,63,184,.35), rgba(14,76,92,.35))">Galerie 3D</a>
 </header>
 <h1 class="sr-only">L\xE9once-Vianney Hamache, book</h1>
 <sc-if value="{{v.home}}" hint-placeholder-val="{{ true }}">

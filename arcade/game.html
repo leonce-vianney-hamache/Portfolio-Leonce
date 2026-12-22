@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeu anniv Malo · démo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;font-family:'Pixelify Sans',Arial,sans-serif}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#game{width:min(100vw,177.78vh);height:min(56.25vw,100vh);image-rendering:pixelated;display:block;touch-action:none}
+#mute{position:fixed;right:10px;bottom:10px;padding:6px 10px;border-radius:8px;border:2px solid #fff;background:#14213d;color:#fff;font:inherit;font-size:14px;cursor:pointer;opacity:.75}
+#mute:hover{opacity:1}
+.pad{position:fixed;bottom:14px;display:none;gap:10px}
+.pad button{width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(20,33,61,.55);color:#fff;font:inherit;font-size:20px;touch-action:none}
+@media (pointer:coarse){.pad{display:flex}#mute{top:10px;bottom:auto}}
+.pad.l{left:14px}.pad.r{right:14px}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720" aria-label="Jeu anniv Malo, démo jouable"></canvas></div>
+<button id="mute" type="button" aria-pressed="false">Son</button>
+<div class="pad l"><button data-k="left" aria-label="Gauche">◀</button><button data-k="right" aria-label="Droite">▶</button></div>
+<div class="pad r"><button data-k="shoot" aria-label="Tirer">✦</button><button data-k="jump" aria-label="Sauter">▲</button></div>
+<script src="game.js"></script>
+</body>
+</html>
