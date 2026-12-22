@@ -173,12 +173,22 @@ body.told #leave{animation:lv 1.6s ease-in-out infinite}
 #intro.gone{opacity:0;pointer-events:none}
 .intro-box{width:min(620px,calc(100vw - 48px))}
 .intro-box b{display:block;font:300 clamp(20px,5.6vw,40px)/1.1 var(--font);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;margin-bottom:28px}
-.intro-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;--p:0}
+.intro-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .intro-cards i{height:clamp(64px,13vw,104px);border-radius:16px;border:1px solid rgba(243,241,234,.14);overflow:hidden;background:#0E1424}
-.intro-cards i::before{content:'';display:block;height:100%;background:radial-gradient(120% 90% at 85% 0%,rgba(243,241,234,.2),transparent 60%),var(--g);opacity:clamp(0,calc(var(--p) * 4 - var(--n)),1);transition:opacity .35s}
+.intro-cards i::before{content:'';display:block;height:100%;background:radial-gradient(120% 90% at 85% 0%,rgba(243,241,234,.2),transparent 60%),var(--g);opacity:.3;animation:glow 1.8s ease-in-out infinite;animation-delay:calc(var(--n) * .16s);will-change:opacity}
 .intro-box span{display:block;margin-top:22px;font:300 14px/1.4 var(--font);color:#9C9992}
 @media (min-width:701px){#branches{width:max-content;flex-wrap:nowrap}}
 @media (min-width:701px) and (max-width:940px){#mini{display:none}}
+/* mouvements portés par le compositeur : ils continuent même quand la page calcule les textures */
+.intro-cards i{position:relative;animation:wave 1.8s ease-in-out infinite;animation-delay:calc(var(--n) * .16s);will-change:transform}
+.intro-cards i::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgba(243,241,234,.34) 50%,transparent 75%);transform:translateX(-100%);animation:sweep 1.8s ease-in-out infinite;animation-delay:calc(var(--n) * .16s);will-change:transform}
+@keyframes glow{0%,75%,100%{opacity:.3}32%{opacity:1}}
+@keyframes wave{0%,60%,100%{transform:none}30%{transform:translateY(-9px)}}
+@keyframes sweep{0%,10%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+.intro-box span em{font-style:normal;animation:dot 1.5s infinite;will-change:opacity}.intro-box span em:nth-child(2){animation-delay:.25s}.intro-box span em:nth-child(3){animation-delay:.5s}
+@keyframes dot{0%,20%{opacity:0}45%,85%{opacity:1}100%{opacity:0}}
+#intro.gone *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.intro-cards i{animation:none}.intro-cards i::after{animation:none}}
 </style>
 <title>Léonce-Vianney Hamache · Book</title>
 <meta name="description" content="Book de Léonce-Vianney Hamache, Bachelor Chef de projet IA / Automatisation, en recherche d’alternance de 24 mois : automatisation IA, vidéo générative et character design.">
@@ -200,7 +210,7 @@ body.told #leave{animation:lv 1.6s ease-in-out infinite}
 <div class="brand"><b>Léonce-Vianney Hamache</b><span>Galerie 3D</span></div>
 <nav id="branches" aria-label="Aller vers un couloir"></nav>
 <canvas id="mini" width="264" height="264" aria-label="Plan de la galerie"></canvas>
-<div id="hint" role="status">Glisse pour regarder · flèches ou ZQSD pour avancer · clique au sol pour marcher · clique une œuvre pour l’examiner</div>
+<div id="hint" role="status">Glisse pour regarder · flèches ou ZQSD pour avancer · clique une œuvre pour l’examiner</div>
 <section id="panel" hidden aria-live="polite">
   <div id="p-branch"></div>
   <h2 id="p-title"></h2>
@@ -246,7 +256,7 @@ body.told #leave{animation:lv 1.6s ease-in-out infinite}
 <a id="yt-link" href="#" target="_blank" rel="noopener" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Voir la vidéo complète sur YouTube</a>
 <button id="board-btn" type="button" hidden><kbd>E</kbd>Prendre la planche</button>
 <div id="intro" role="status" aria-label="Chargement de la galerie">
-  <div class="intro-box"><b>Léonce-Vianney Hamache</b><div class="intro-cards" id="bar" aria-hidden="true"><i style="--n:0;--g:linear-gradient(135deg,#0A1330,#1D2F78 55%,#5B3FB8)"></i><i style="--n:1;--g:linear-gradient(135deg,#071C24,#0E4C5C 60%,#3E8C8A)"></i><i style="--n:2;--g:linear-gradient(135deg,#0B1424,#25344F 60%,#7C8BA6)"></i><i style="--n:3;--g:linear-gradient(135deg,#1B0A24,#4A1A5C 60%,#B0567A)"></i></div><span>Chargement du book</span></div>
+  <div class="intro-box"><b>Léonce-Vianney Hamache</b><div class="intro-cards" id="bar" aria-hidden="true"><i style="--n:0;--g:linear-gradient(135deg,#0A1330,#1D2F78 55%,#5B3FB8)"></i><i style="--n:1;--g:linear-gradient(135deg,#071C24,#0E4C5C 60%,#3E8C8A)"></i><i style="--n:2;--g:linear-gradient(135deg,#0B1424,#25344F 60%,#7C8BA6)"></i><i style="--n:3;--g:linear-gradient(135deg,#1B0A24,#4A1A5C 60%,#B0567A)"></i></div><span>Chargement du book<em>.</em><em>.</em><em>.</em></span></div>
 </div>
 <noscript><p style="position:fixed;inset:0;z-index:30;margin:0;padding:24px;background:#f3e6c8">Active JavaScript pour la visite en 3D, ou <a href="book.html">ouvre le book classique</a>.</p></noscript>
 <script>
